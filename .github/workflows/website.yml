@@ -11,18 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Check out repository
-      uses: actions/checkout@v4.2.2
+      uses: actions/checkout@v7.0.1
       with:
         fetch-depth: 0
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
-        python-version: 3.9
+        python-version: 3.15
     - name: Update dates of news posts
       run: tools/update_news_date.py -b website content/news/
     - name: Check if changes any changes were made
       run: echo "GIT_DIRTY=$(git diff --quiet ; printf "%d" "$?")" >> "${GITHUB_ENV}"
-    - uses: EndBug/add-and-commit@v9
+    - uses: EndBug/add-and-commit@v11
       if: env.GIT_DIRTY != null && env.GIT_DIRTY != '0'
       with:
         add: 'content/news'

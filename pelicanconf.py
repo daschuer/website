@@ -19,7 +19,19 @@ ARTICLE_PATHS = [
     "news",
 ]
 
-STATIC_PATHS = ["audio", "images", "_redirects", ".well-known"]
+STATIC_PATHS = [
+    "audio",
+    "images",
+    "_redirects",
+    ".well-known",
+    "theme/static/js",
+]
+
+EXTRA_PATH_METADATA = {
+    "theme/static/js/banner-rotation.js": {
+        "path": "theme/js/banner-rotation.js"
+    },
+}
 
 MARKDOWN = {
     "extension_configs": {
@@ -85,6 +97,7 @@ PLUGIN_PATHS = [
 ]
 
 PLUGINS = [
+    "auto_siteurl",
     "author_metadata",
     "download_metadata",
     "draft_override",
@@ -167,6 +180,16 @@ NAV_MENU = (
                 "Get Involved",
                 "Navigation bar link to Mixxx Get Involved page.",
             ),
+            MenuItem(
+                "/ev",
+                "Mixxx e.V.",
+                "Navigation bar link to Mixxx eV page.",
+            ),
+            MenuItem(
+                "https://shop.mixxx.org",
+                "25<sup>th</sup> Anniversary Shop",
+                "Navigation bar link to our shop.",
+            ),
         ),
     ),
 )
@@ -211,7 +234,7 @@ AUTHOR_METADATA = {
     "Owen Williams": {
         "github": "ywwg",
         "discourse": "owilliams",
-        "tagline": "Mixxx Core Developer",
+        "tagline": "Mixxx Core Developer, Mixxx e.V. Chair",
     },
     "Uwe Klotz": {
         "github": "uklotzde",
@@ -243,7 +266,7 @@ AUTHOR_METADATA = {
         "github": "daschuer",
         "discourse": "daschuer",
         "email": "daschuer@mixxx.org",
-        "tagline": "Mixxx Core Developer",
+        "tagline": "Mixxx Core Developer, Mixxx e.V. Treasurer",
     },
     "Nikolaus Einhauser": {
         "github": "Swiftb0y",
@@ -285,7 +308,7 @@ AUTHOR_METADATA = {
         "github": "JoergAtGithub",
         "discourse": "DJ_D-Town",
         "email": "joerg.wartenberg@mixxx.org",
-        "tagline": "Mixxx Core Developer",
+        "tagline": "Mixxx Core Developer, Mixxx e.V. Co-Chair",
     },
     "Antoine Colombier": {
         "github": "acolombier",
@@ -306,6 +329,18 @@ AUTHOR_METADATA = {
         "github": "dhunstack",
         "discourse": "dhunstack",
         "tagline": "GSoC 2025 Contributor",
+    },
+    "Ayush Sah (arsenic)": {
+        "github": "xARSENICx",
+        "tagline": "GSoC 2026 Contributor",
+    },
+    "Swarnadip Kar (Swarnadip-Kar)": {
+        "github": "Swarnadip-Kar",
+        "tagline": "GSoC 2026 Contributor",
+    },
+    "Priyanshu": {
+        "github": "pri-yan-shu",
+        "tagline": "GSoC 2026 Contributor",
     },
 }
 

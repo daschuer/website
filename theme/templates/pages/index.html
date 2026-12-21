@@ -4,46 +4,59 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{{ SITEURL }}/theme/css/pages/index.css">
+<link rel="stylesheet" href="{{ SITEURL }}/theme/css/pages/banner-rotation.css">
 {% endblock %}
 
 {% block header %}
 <div class="header splash cover-bg">
   <div class="container">
     <img class="splash-logo drop-shadow" src="{{ SITEURL }}/theme/images/mixxx-logo.svg" alt="Mixxx Logo">
-    <div class="splash-text">
-      <h2>{% trans %}DJ Your Way{% endtrans %}</h2>
-      <p>Free and open source DJ software for Windows, macOS, and Linux</p>
-      <ul class="splash-social">
-        <li>
-          <a rel="me" class="mastodon social_icon" href="https://floss.social/@mixxx" target="_blank">
-            <img src="{{ SITEURL }}/theme/images/social_icons/mastodon.svg" alt="Mastodon" title="Follow Mixxx on Mastodon">
-          </a>
-        </li>
-        <li>
-          <a class="bluesky social_icon" href="https://bsky.app/profile/mixxx.bsky.social" target="_blank">
-            <img src="{{ SITEURL }}/theme/images/social_icons/bluesky.svg" alt="Bluesky" title="Follow Mixxx on Bluesky">
-          </a>
-        </li>
-        <li>
-          <a class="facebook social_icon" href="https://facebook.com/mixxxdj/" target="_blank">
-            <img class="drop-shadow" src="{{ SITEURL }}/theme/images/social_icons/facebook.svg" alt="Facebook" title="Follow Mixxx on Facebook">
-          </a>
-        </li>
-        <li>
-          <a class="zulip social_icon" href="https://mixxx.zulipchat.com" target="_blank">
-            <img class="drop-shadow" src="{{ SITEURL }}/theme/images/social_icons/zulip.svg" alt="Zulip" title="Chat on Zulip">
-          </a>
-        </li>
-        <li>
-          <a class="github social_icon" href="https://github.com/mixxxdj/mixxx" target="_blank">
-            <img class="drop-shadow" src="{{ SITEURL }}/theme/images/social_icons/github.svg" alt="GitHub" title="Get the source on GitHub">
-          </a>
-        </li>
-      </ul>
-    </div>
+<div class="splash-text">
+  <!-- BANNER ROTATION -->
+  <div class="banner-rotation-container" id="bannerRotation">
+    <a href="#" class="banner-link" id="bannerLink" target="_self">
+      <div class="banner-content" id="bannerContent">
+        <!-- Dynamic content inserted by JavaScript -->
+      </div>
+    </a>
+
+    <!-- SOCIAL ICONS -->
+    <ul class="splash-social" id="socialIcons">
+      <li>
+        <a rel="me" class="mastodon social_icon" href="https://floss.social/@mixxx" target="_blank">
+          <img src="{{ SITEURL }}/theme/images/social_icons/mastodon.svg" alt="Mastodon" title="Follow Mixxx on Mastodon">
+        </a>
+      </li>
+      <li>
+        <a class="bluesky social_icon" href="https://bsky.app/profile/mixxx.bsky.social" target="_blank">
+          <img src="{{ SITEURL }}/theme/images/social_icons/bluesky.svg" alt="Bluesky" title="Follow Mixxx on Bluesky">
+        </a>
+      </li>
+      <li>
+        <a class="facebook social_icon" href="https://facebook.com/mixxxdj/" target="_blank">
+          <img class="drop-shadow" src="{{ SITEURL }}/theme/images/social_icons/facebook.svg" alt="Facebook" title="Follow Mixxx on Facebook">
+        </a>
+      </li>
+      <li>
+        <a class="zulip social_icon" href="https://mixxx.zulipchat.com" target="_blank">
+          <img class="drop-shadow" src="{{ SITEURL }}/theme/images/social_icons/zulip.svg" alt="Zulip" title="Chat on Zulip">
+        </a>
+      </li>
+      <li>
+        <a class="github social_icon" href="https://github.com/mixxxdj/mixxx" target="_blank">
+          <img class="drop-shadow" src="{{ SITEURL }}/theme/images/social_icons/github.svg" alt="GitHub" title="Get the source on GitHub">
+        </a>
+      </li>
+    </ul>
+
+    <!-- DOTS - Always at the bottom -->
+    <div class="banner-dots" id="bannerDots"></div>
+  </div>
+</div>
   </div>
 </div>
 {% endblock %}
+
 
 {% block body %}
 <div id="features" class="docs-section container">
@@ -104,7 +117,7 @@
       <a class="button button-primary" href="{{ SITEURL }}/download">{% trans %}Download{% endtrans %}</a>
     </div>
     <div>
-      {% include "donate_paypal.html" %}
+      {% include "donate_button.html" %}
     </div>
     <div>
       <a class="button button-secondary" href="https://github.com/mixxxdj/mixxx" target="_blank">{% trans %}Source Code{% endtrans %}</a>
@@ -116,7 +129,7 @@
 <div id="news" class="docs-section container">
   <h2><a class="headline-link" href="#news">{% trans %}Latest News{% endtrans %}</a></h2>
   <p>
-  {% trans %}To see a list of all news and announcements, head over to <a href="{{ SITEURL }}/news">our news page</a> or subscribe to the <a href="{{ FEED_ATOM }}">Atom feed</a>.{% endtrans %}
+  {% trans %}To see a list of all news and announcements, head over to <a href="{{ SITEURL }}/news">our news page</a> or subscribe to the <a href="{{ SITEURL }}/{{ FEED_ATOM }}">Atom feed</a>.{% endtrans %}
   </p>
 
   <div class="grid-container halves u-align-left">
@@ -125,7 +138,7 @@
       <time>{{ article.locale_date }}</time>
       <h5>{{ article.title }}</h5>
       {{ article.summary }}
-      <a class="button button-secondary" href="{{ SITETURL }}/{{ article.url }}">{% trans %}Read More{% endtrans %}</a>
+      <a class="button button-secondary" href="{{ SITEURL }}/{{ article.url }}">{% trans %}Read More{% endtrans %}</a>
     </div>
     {% endfor %}
   </div>
@@ -140,7 +153,7 @@
   </p>
 
   <p>
-  {% with github_issues="https://github.com/mixxxdj/mixxx/issues/", mapping_link="https://github.com/mixxxdj/mixxx/wiki/Contributing-Mappings", create_a_branch_link="/get-involved#developers", help_with_translations_link="/get-involved#translators", starter_tasks_link="/get-involved" %}{% trans %}You can get involved with Mixxx today by <a href="{{ github_issues }}">reporting bugs and suggesting features</a>, <a href="{{ mapping_link }}">making a controller mapping</a>, <a href="{{ create_a_branch_link }}">adding features &amp; fixing bugs</a>, <a href="{{ help_with_translations_link }}">helping with translations</a>, or working on one of our other <a href="{{ starter_tasks_link }}">starter tasks</a>.{% endtrans %}{% endwith %}
+  {% with github_issues="https://github.com/mixxxdj/mixxx/issues/", mapping_link="https://github.com/mixxxdj/mixxx/wiki/Contributing-Mappings", create_a_branch_link="/get-involved#developers", help_with_translations_link="/get-involved#translators", starter_tasks_link="/get-involved" %}{% trans %}You can get involved with Mixxx today by <a href="{{ github_issues }}">reporting bugs and suggesting features</a>, <a href="{{ mapping_link }}">making a controller mapping</a>, <a href="{{ SITEURL }}{{ create_a_branch_link }}">adding features &amp; fixing bugs</a>, <a href="{{ SITEURL }}{{ help_with_translations_link }}">helping with translations</a>, or working on one of our other <a href="{{ SITEURL }}{{ starter_tasks_link }}">starter tasks</a>.{% endtrans %}{% endwith %}
   </p>
 </div>
 
